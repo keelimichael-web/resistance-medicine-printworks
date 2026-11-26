@@ -53,6 +53,7 @@ header.site{padding-top:28px}
  .epigraph{font-size:.9rem}.guide h1{font-size:1.6rem}html{scroll-padding-top:20px}
 }
 @media print{
+ :root{--bg:#fff;--panel:#fff;--panel2:#fff;--ink:#111;--muted:#333;--line:#aaa;--accent:#111;--amber:#222;--red:#333;--red-ink:#fff;--badge-ext:#333}
  .site-nav,.toolbar,.intro-links,.skip,#empty,.card-action,#theme{display:none!important}
  body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.grid{display:block}
  .card,.gap-card{break-inside:avoid;background:#fff;border:1px solid #aaa;margin-bottom:12px}
