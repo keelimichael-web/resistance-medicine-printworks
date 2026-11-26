@@ -4,6 +4,12 @@ A living repository of 3D-printable training aids for medical interventions, mai
 
 **Browse the catalog:** https://keelimichael-web.github.io/resistance-medicine-printworks/
 
+**Reference library:** https://keelimichael-web.github.io/resistance-medicine-printworks/resources.html
+
+**Build a teaching station:** https://keelimichael-web.github.io/resistance-medicine-printworks/build-guide.html
+
+Search by task, filter by topic, source location, or recorded license, and use the build log and station checklist to document a pilot. The resource library links to publisher guidelines, curricula, forms, and fabrication references. These links are separate from the model catalog and do not imply permission to redistribute the source material.
+
 The catalog page rebuilds automatically every time a model is added to this repository. Add files, and the site updates itself.
 
 ## What belongs here

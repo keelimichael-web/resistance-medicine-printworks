@@ -1,0 +1,155 @@
+# Public publisher links only. These are reference links, not an assistant corpus.
+# reviewed = link/content review date, not clinical endorsement or publication date.
+- id: jts-guidelines
+  name: Joint Trauma System clinical practice guidelines
+  publisher: Joint Trauma System
+  category: Clinical reference
+  type: Guideline library
+  url: https://jts.health.mil/index.cfm/CPGs/cpgs
+  description: Start with the publisher's index for trauma, airway, blood, burns, and prolonged care. Check the date on the individual guideline before teaching from it.
+  access: Public index with PDFs and forms
+  reviewed: 2026-11-26
+  tags: [TCCC, PCC, airway, hemorrhage, blood, burns]
+
+- id: tccc-learning
+  name: TCCC guidelines and learning materials
+  publisher: Joint Trauma System / CoTCCC
+  category: Teaching & learning
+  type: Curriculum
+  url: https://jts.health.mil/index.cfm/committees/cotccc
+  description: Official starting point for Tactical Combat Casualty Care, with links to Deployed Medicine training materials. Pair a task trainer with the appropriate curriculum and instructor assessment.
+  access: Public overview; linked learning platforms may require sign-in
+  reviewed: 2026-11-26
+  tags: [TCCC, instructor, curriculum, trauma]
+
+- id: pcc-guideline
+  name: Prolonged Casualty Care Guidelines
+  publisher: Joint Trauma System
+  category: Clinical reference
+  type: Guideline PDF
+  url: https://jts.health.mil/assets/docs/cpgs/Prolonged_Casualty_Care_Guidelines_21_Dec_2021_ID91v1.1.pdf
+  description: Framework for care when evacuation is delayed. Useful alongside a training scenario that includes reassessment, nursing, documentation, and handover.
+  access: PDF; 21 December 2021, version 1.1
+  reviewed: 2026-11-26
+  tags: [PCC, PFC, prolonged care, nursing]
+
+- id: pcc-nursing
+  name: Prolonged Casualty Care Nursing Care Tracker
+  publisher: Joint Trauma System
+  category: Forms & documentation
+  type: Printable form
+  url: https://jts.health.mil/assets/docs/forms/PCC_Nursing_Care_Tracker.pdf
+  description: Printable tracker for rehearsing ongoing nursing tasks during prolonged-care simulations. Use fictional patient details in training.
+  access: Two-page PDF
+  reviewed: 2026-11-26
+  tags: [PCC, nursing, documentation, simulation]
+
+- id: casualty-card
+  name: DD Form 1380 casualty card
+  publisher: Joint Trauma System
+  category: Forms & documentation
+  type: Printable form
+  url: https://jts.health.mil/assets/docs/forms/DD_Form_1380_TCCC_Card.pdf
+  description: Add casualty documentation and handover practice to a skills station. The JTS guideline index also links the completion instructions.
+  access: Two-page PDF
+  reviewed: 2026-11-26
+  tags: [TCCC, DD1380, documentation, handover]
+
+- id: basic-emergency-care
+  name: WHO / ICRC Basic Emergency Care
+  publisher: WHO / ICRC / IFEM
+  category: Teaching & learning
+  type: Course & teaching materials
+  url: https://www.who.int/teams/integrated-health-services/clinical-services-and-systems/emergency-and-critical-care/bec
+  description: Training for first-contact health workers managing acute illness and injury with limited resources. Includes learning routes and practical skills training information.
+  access: Public course information and linked learning materials
+  reviewed: 2026-11-26
+  tags: [emergency, limited resources, assessment, instructor]
+
+- id: msf-guidelines
+  name: MSF medical guidelines
+  publisher: Médecins Sans Frontières
+  category: Clinical reference
+  type: Reference library
+  url: https://medicalguidelines.msf.org/en
+  description: Clinical guidelines, essential drugs, and obstetric and newborn care references. MSF notes that its clinical-guidelines PDF is not current; use the online version for updates.
+  access: Public multilingual website
+  reviewed: 2026-11-26
+  tags: [primary care, medicines, obstetric, newborn, humanitarian]
+
+- id: icrc-war-surgery
+  name: War Surgery, Volume 2
+  publisher: International Committee of the Red Cross
+  category: Clinical reference
+  type: Surgical reference
+  url: https://www.icrc.org/en/publication/4105-war-surgery-working-limited-resources-armed-conflict-and-other-situations-violence
+  description: Surgical reference for trained clinicians working with constrained supplies, staffing, and technology. The publisher page also points to Volume 1.
+  access: Public publication page with download
+  reviewed: 2026-11-26
+  tags: [surgery, trauma, limited resources]
+
+- id: protect-health-care
+  name: Protection of health care
+  publisher: International Committee of the Red Cross
+  category: Humanitarian practice
+  type: Policy & learning resources
+  url: https://www.icrc.org/en/law-and-policy/protection-health-care
+  description: Resources on protecting patients, health workers, and medical services during armed conflict. Includes the Health Care in Danger initiative.
+  access: Public resource hub
+  reviewed: 2026-11-26
+  tags: [ethics, protection, humanitarian, health workers]
+
+- id: sphere-handbook
+  name: Sphere Handbook
+  publisher: Sphere
+  category: Humanitarian practice
+  type: Standards handbook
+  url: https://spherestandards.org/handbook/handbook-editions/
+  description: Humanitarian standards covering health, water and sanitation, shelter, and food. The editions page offers language-specific downloads and identifies the current edition.
+  access: Public handbook editions and PDFs
+  reviewed: 2026-11-26
+  tags: [WASH, sanitation, health systems, humanitarian, disaster]
+
+- id: nih-3d
+  name: NIH 3D model library
+  publisher: National Institutes of Health
+  category: Making & evaluation
+  type: Model discovery
+  url: https://3d.nih.gov/
+  description: Search medical and bioscientific models, inspect source files, and check each entry's license. A repository listing does not establish a model's suitability for a training task.
+  access: Public model library; entry-specific terms
+  reviewed: 2026-11-26
+  tags: [STL, anatomy, models, 3D printing]
+
+- id: cric-study
+  name: "From Model to Mastery: cricothyrotomy simulation study"
+  publisher: OTO Open / Thomas Jefferson University
+  category: Making & evaluation
+  type: Study & printable files
+  url: https://jdc.jefferson.edu/otofp/122/
+  description: A published evaluation of a printed airway model with tissue layers. Read the study's outcomes and limitations; its supplement includes three STL files.
+  access: Public article record and supplementary files
+  reviewed: 2026-11-26
+  tags: [airway, cricothyrotomy, evidence, validation, STL]
+
+- id: prusa-materials
+  name: Filament material guide
+  publisher: Prusa Research
+  category: Making & evaluation
+  type: Fabrication reference
+  url: https://help.prusa3d.com/filament-material-guide
+  description: Compare filament properties and printer requirements when planning a build. Follow the model author's settings first, then record any changes in your build log.
+  access: Public material comparison
+  reviewed: 2026-11-26
+  tags: [PLA, PETG, TPU, filament, material, printing]
+
+- id: cc-licenses
+  name: Creative Commons license guide
+  publisher: Creative Commons
+  category: Making & evaluation
+  type: Reuse reference
+  url: https://creativecommons.org/cc-licenses/
+  description: Understand attribution, share-alike, noncommercial, and no-derivatives terms. Check the actual file license before adapting, redistributing, or bundling a model.
+  access: Public license explanations and legal-code links
+  reviewed: 2026-11-26
+  tags: [license, attribution, sharing, remix, CC0]

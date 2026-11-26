@@ -17,7 +17,7 @@ models/
       info.yml
 ```
 
-Current categories: `airway`, `vascular-access`, `thoracic`, `ultrasound-phantoms`, `misc`. New category folders are picked up automatically; name them lowercase with hyphens.
+Current categories: `airway`, `vascular-access`, `thoracic`, `hemorrhage-wound-care`, `ultrasound-phantoms`, `regional-anesthesia`, `head-spine`, `misc`. New category folders are picked up automatically; name them lowercase with hyphens.
 
 ## info.yml
 
@@ -27,7 +27,7 @@ Optional, but it makes the catalog page far more useful:
 name: Wearable Cric Trainer
 intervention: Surgical cricothyrotomy
 description: Strap-on trainer worn on the forearm or neck. Pair with simulated trachea (corrugated tubing) and skin (duct tape or Press'n Seal layers).
-author: Jane Doe
+credit: Author's published name or handle
 source: https://example.com/original-posting   # if remixed or mirrored from elsewhere
 license: CC BY-NC-SA 4.0
 print_notes: PLA, 0.2 mm layers, no supports.
@@ -49,6 +49,7 @@ Models hosted elsewhere go in `catalog/external.yml`:
   category: thoracic
   url: https://www.thingiverse.com/thing:4018084
   source: Thingiverse
+  license: CC BY 4.0  # only after checking the actual model-file license
   notes: Pair with pork ribs or foam backing for tactile feedback.
 ```
 
@@ -59,3 +60,17 @@ GitHub blocks files over 100 MB and warns over 50 MB. Keep meshes decimated wher
 ## Attribution
 
 Only put names on models and guides with the author's OK. "Working group contribution" is always an acceptable credit.
+
+## Useful evidence to include
+
+Record the original URL, exact file license, version, materials, consumables, assembly notes, and observed limitations. Distinguish an author's claim, a local build test, and a published evaluation. A study showing improved confidence does not establish clinical performance or validation for every use.
+
+Keep early workshop prototypes under `tier: basic`. Label mirrors as mirrors and preserve the original credit; hosting a file here does not make it an original design. A publication's license may differ from the license of its supplementary or linked files.
+
+## Reference resources
+
+Add guidelines, curricula, forms, and fabrication references to `catalog/resources.yml`. Use a publisher URL and include `id`, `name`, `publisher`, `category`, `type`, `url`, `description`, `access`, `reviewed` (YYYY-MM-DD), and `tags`. The review date records a link/content check, not clinical endorsement. Do not upload working-group drafts, patient information, or restricted documents to this public repository.
+
+## Build locally
+
+Install `pyyaml` and `markdown`, then run `python3 scripts/build_index.py`. Output is in `site/`. Catalog controls live in `scripts/assets/`; the build guide and downloadable worksheets live in `guides/` and `downloads/`.

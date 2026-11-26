@@ -8,6 +8,7 @@ Runs in GitHub Actions on every push; the Pages site is this script's output.
 import html
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "models"
 EXTERNAL = ROOT / "catalog" / "external.yml"
 WANTED = ROOT / "catalog" / "wanted.yml"
+RESOURCES = ROOT / "catalog" / "resources.yml"
 SITE = ROOT / "site"
 REPO = os.environ.get("GITHUB_REPOSITORY", "keelimichael-web/resistance-medicine-printworks")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
@@ -40,6 +42,34 @@ CATEGORY_ORDER = [
     "hemorrhage-wound-care", "ultrasound-phantoms", "regional-anesthesia",
     "head-spine", "misc",
 ]
+
+
+def license_label(row):
+    """Expose the catalog's recorded license; never infer rights from a host."""
+    if row.get("license"):
+        return row["license"]
+    notes = row.get("notes", "")
+    match = re.search(r"\b(CC0|CC BY(?:-NC)?(?:-SA|-ND)?)(?: 4\.0)?\b", notes)
+    if match and "Article CC BY" not in notes and "article CC BY" not in notes and "paper" not in row.get("name", "").lower():
+        # An article's license does not automatically cover its linked models.
+        if row.get("source", "").startswith(("OTO", "JETem", "GrabCAD")):
+            return "Check file license"
+        return match.group(0)
+    if "MakerWorld Standard Digital File License" in notes:
+        return "MakerWorld Standard"
+    if "MakerWorld Exclusive License" in notes:
+        return "MakerWorld Exclusive"
+    return "Check file license"
+
+
+def license_group(label):
+    if "NC" in label:
+        return "noncommercial"
+    if label.startswith(("CC0", "CC BY")):
+        return "cc-other"
+    if label.startswith("MakerWorld"):
+        return "platform"
+    return "check"
 
 # Cross of Lorraine, the resistance symbol on the Annex cover
 FAVICON = (
@@ -146,6 +176,7 @@ def load_external():
             "url": row["url"],
             "page": "",
             "img": row.get("image", ""),
+            "license": license_label(row),
             "files": [],
         })
     return entries
@@ -275,41 +306,35 @@ HEAD = """<!doctype html>
 <div class="wrap">
 """
 
-SEARCH_JS = """
-<script>
-(function(){
-  var box = document.getElementById('q');
-  if (!box) return;
-  box.addEventListener('input', function(){
-    var q = box.value.trim().toLowerCase();
-    document.querySelectorAll('.card').forEach(function(c){
-      c.classList.toggle('hidden', q && c.dataset.search.indexOf(q) === -1);
-    });
-    document.querySelectorAll('section.cat').forEach(function(s){
-      s.classList.toggle('hidden', !s.querySelector('.card:not(.hidden)'));
-    });
-  });
-})();
-</script>
-"""
+SEARCH_JS = '<script src="catalog.js" defer></script>'
 
 
 def head(title, desc, url, og_img="", css="style.css"):
     og = f'<meta property="og:image" content="{html.escape(og_img)}">\n' if og_img else ""
-    return HEAD.format(
+    markup = HEAD.format(
         title=html.escape(title), desc=html.escape(desc),
         url=html.escape(url), og_img=og, favicon=FAVICON, css=css,
     )
+    prefix = "../" if css.startswith("../") else ""
+    return markup + f'''<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+<a href="{prefix}index.html">Printworks</a>
+<a href="{prefix}resources.html">Resources</a>
+<a href="{prefix}build-guide.html">Build guide</a>
+<button id="theme" type="button" aria-label="Switch color theme">Light / dark</button>
+</nav><script src="{prefix}theme.js" defer></script>'''
 
 
 def card(e) -> str:
     esc = html.escape
-    badge = "In this repo" if e["kind"] == "repo" else esc(e.get("source") or "External")
+    badge = "Workshop basic" if e.get("tier") == "basic" else ("Hosted here" if e["kind"] == "repo" else esc(e.get("source") or "External"))
     main_link = e["page"] or e["url"]
     search_blob = esc(" ".join(
-        str(e.get(k, "")) for k in ("name", "intervention", "description", "category", "credit")
+        str(e.get(k, "")) for k in ("name", "intervention", "description", "category", "credit", "license", "source")
     ).lower())
-    parts = [f'<article class="card" data-search="{search_blob}">']
+    category = "workshop-basics" if e.get("tier") == "basic" else e["category"]
+    lic = e.get("license") or "Check file license"
+    parts = [f'<article class="card" data-search="{search_blob}" data-category="{esc(category)}" data-kind="{e["kind"]}" data-license="{license_group(lic)}">']
     if e.get("img"):
         parts.append(f'<a href="{esc(main_link)}"><img class="thumb" src="{esc(e["img"])}" alt="{esc(e["name"])} preview" loading="lazy" referrerpolicy="no-referrer"></a>')
     parts.append(f'<div><span class="badge badge-{e["kind"]}">{badge}</span></div>')
@@ -325,6 +350,8 @@ def card(e) -> str:
         meta.append(esc(e["credit"]))
     if meta:
         parts.append('<p class="meta">' + "<br>".join(meta) + "</p>")
+    parts.append(f'<p class="license"><strong>Recorded license:</strong> {esc(lic)}</p>')
+    parts.append(f'<p class="card-action"><a href="{esc(main_link)}">{"Build notes & downloads" if e["page"] else "Open source listing"} <span aria-hidden="true">↗</span></a></p>')
     if e.get("files"):
         links = " · ".join(
             f'<a href="{esc(f["url"])}">{esc(f["name"])}</a> <span class="size">({esc(f["size"])})</span>'
@@ -335,7 +362,49 @@ def card(e) -> str:
     return "".join(parts)
 
 
-def build_index(entries) -> str:
+def filter_bar(entries, resources=False):
+    esc = html.escape
+    categories = (sorted({e['category'] for e in entries}) if resources else
+                  [c for c in CATEGORY_ORDER if any(e['category'] == c for e in entries)] + ['workshop-basics'])
+    options = ''.join(f'<option value="{esc(c)}">{esc(c if resources else cat_title(c))}</option>' for c in categories)
+    extra = '' if resources else '''
+    <label>Location<select id="kind"><option value="">All sources</option><option value="repo">Hosted here</option><option value="external">External listings</option></select></label>
+    <label>Recorded license<select id="license"><option value="">All licenses</option><option value="cc-other">CC without NC restriction</option><option value="noncommercial">CC noncommercial</option><option value="platform">Platform license</option><option value="check">Check file license</option></select></label>'''
+    return f'''<form class="toolbar" id="filters" role="search">
+    <label class="search-label">Search {'resources' if resources else 'the catalog'}<input class="search" id="q" name="q" type="search" placeholder="{'Nursing, forms, curriculum…' if resources else 'Cric, IO, phantom, suture…'}"></label>
+    <label>Topic<select id="category"><option value="">All topics</option>{options}</select></label>{extra}
+    <button type="reset" id="clear">Clear</button></form>'''
+
+
+def build_resources(resources):
+    esc = html.escape
+    groups = []
+    for category in dict.fromkeys(r['category'] for r in resources):
+        cards = []
+        for r in resources:
+            if r['category'] != category:
+                continue
+            search = esc(' '.join([r['name'], r['publisher'], r['description'], category, *r.get('tags', [])]).lower())
+            cards.append(f'''<article class="card resource" data-search="{search}" data-category="{esc(category)}">
+            <p class="intervention">{esc(r['type'])}</p><h3><a href="{esc(r['url'])}">{esc(r['name'])}</a></h3>
+            <p class="meta">{esc(r['publisher'])}</p><p>{esc(r['description'])}</p>
+            <p class="meta">{esc(r['access'])}<br>Link reviewed {esc(str(r['reviewed']))}</p>
+            <p class="card-action"><a href="{esc(r['url'])}">Open publisher source ↗</a></p></article>''')
+        groups.append(f'<section class="cat"><h2>{esc(category)}</h2><div class="grid">' + ''.join(cards) + '</div></section>')
+    return (head('Resources | Resistance Medicine Printworks', 'Guidelines, forms, teaching materials, and fabrication references from their publishers.', PAGES_URL + 'resources.html')
+        + f'''<header class="site"><p class="kicker">Resistance Medicine / Reference shelf</p><h1>Resources for your next class</h1>
+        <p class="sub">{len(resources)} publisher sources for teaching, clinical reference, humanitarian practice, and making trainers.</p>
+        <p class="counts">Links reviewed 26 November 2026. Open the source to check its current edition and terms.</p></header>
+        <main id="main">{filter_bar(resources, resources=True)}
+        <p id="results" class="results" role="status" aria-live="polite"></p>
+        <div id="empty" class="empty" hidden><h2>No matching resources</h2><button id="clear-empty" type="button">Clear filters</button></div>'''
+        + ''.join(groups)
+        + '''<aside class="note"><strong>Using resources offline</strong><p>Use the publisher's download when available. Record its title, edition, download date, and original URL; check for updates before teaching. A saved copy can become outdated. These links do not grant redistribution rights.</p></aside></main>
+        <footer><p>Educational reference. Follow current guidance and qualified clinical instruction. <a href="build-guide.html">Plan a teaching station</a> · <a href="downloads/station-checklist.md" download>Download checklist</a></p></footer></div>'''
+        + SEARCH_JS + '</body></html>')
+
+
+def build_index(entries, resource_count) -> str:
     main_entries = [e for e in entries if e.get("tier") != "basic"]
     basic_entries = [e for e in entries if e.get("tier") == "basic"]
     cats, seen = [], set()
@@ -355,38 +424,30 @@ def build_index(entries) -> str:
             f'<section class="cat" id="workshop-basics">'
             f'<h2><span class="n">{len(seen) + 1:02d}</span>Workshop basics</h2>\n'
             '<p class="meta">Simple parametric originals built in this workshop before the '
-            'curated collection above existed. They print and they work, but where a vetted '
-            'community design above covers the same intervention, start there.</p>\n'
+            'curated collection above existed. These are early prototypes without formal '
+            'validation; compare the community designs and their build evidence first.</p>\n'
             f'<div class="grid">{cards}</div></section>'
         )
     wanted = yaml.safe_load(WANTED.read_text()) if WANTED.exists() else []
     if wanted:
         esc = html.escape
         items = "\n".join(
-            f'<article class="card" data-search="{esc((w.get("name", "") + " wanted gap").lower())}">'
+            f'<article class="gap-card">'
             f'<div><span class="badge badge-external">Wanted</span></div>'
             f'<h3>{esc(w.get("name", ""))}</h3>'
             f'<p>{esc(" ".join(str(w.get("notes", "")).split()))}</p>'
-            f'<p class="meta">Swept {esc(str(w.get("swept", "")))} — nothing open exists yet.</p>'
+            f'<p class="meta">Last catalog search: {esc(str(w.get("swept", "")))}. Suggestions welcome.</p>'
             "</article>"
             for w in wanted
         )
         cats.append(
-            f'<section class="cat" id="wanted">'
-            f'<h2><span class="n">{len(seen) + (2 if basic_entries else 1):02d}</span>Wanted: designs that don&rsquo;t exist yet</h2>\n'
-            '<p class="meta">Interventions with no open-source printable trainer anywhere, '
-            'swept across MakerWorld, Printables, Thingiverse, NIH 3D, GrabCAD, Cults3D, and '
-            'the open simulation literature. Design one and it has a home here.</p>\n'
+            f'<section id="wanted">'
+            f'<h2>Help fill the catalog gaps</h2>\n'
+            '<p class="meta">We have not yet cataloged a suitable open design for these '
+            'needs. This is a search record, not proof that a design does not exist. '
+            'Know a candidate? Include its source and file license in a contribution.</p>\n'
             f'<div class="grid">{items}</div></section>'
         )
-    pills = "".join(
-        f'<a class="pill" href="#{html.escape(s)}">{html.escape(cat_title(s))}</a>'
-        for s in CATEGORY_ORDER if s in seen
-    )
-    if basic_entries:
-        pills += '<a class="pill" href="#workshop-basics">Workshop basics</a>'
-    if wanted:
-        pills += '<a class="pill" href="#wanted">Wanted</a>'
     n_repo = sum(1 for e in entries if e["kind"] == "repo")
     n_ext = sum(1 for e in entries if e["kind"] == "external")
     og_img = next((PAGES_URL + e["img"] for e in main_entries
@@ -405,17 +466,25 @@ def build_index(entries) -> str:
       <h1>Resistance Medicine<br>Printworks</h1>
     </div>
   </div>
-  <p class="sub">A living repository of printable training aids for medical interventions, maintained by contributors to <em>Resistance Medicine: A Medical Annex to the Resistance Operating Concept</em>. Add a model to the <a href="https://github.com/{REPO}">repository</a> and this page rebuilds itself.</p>
+  <p class="sub">Find a trainer. Check its source. Build a better teaching station.</p>
+  <p class="sub">Printable models and practical build guides from contributors to <em>Resistance Medicine: A Medical Annex to the Resistance Operating Concept</em> and the wider simulation community.</p>
   <p class="epigraph">&ldquo;<b>Medicine is resistance, and resistance is hope.</b>&rdquo; &mdash; from the Annex foreword</p>
-  <p class="counts">{n_repo} hosted models · {n_ext} external resources · <a href="https://github.com/{REPO}/blob/main/CONTRIBUTING.md">how to contribute</a></p>
+  <p class="counts">{n_repo} hosted models & guides · {n_ext} source listings · <a href="resources.html">{resource_count} reference resources</a></p>
 </header>
 
-<div class="toolbar">
-  <input class="search" id="q" type="search" placeholder="Search models: cric, IO, phantom, suture…" aria-label="Search models">
-  {pills}
+<div class="intro-links">
+  <a href="build-guide.html"><strong>First build?</strong> Follow the station guide →</a>
+  <a href="resources.html"><strong>Planning a class?</strong> Find curricula & forms →</a>
+  <a href="https://github.com/{REPO}/blob/main/CONTRIBUTING.md"><strong>Share a design</strong> Add a source or build report →</a>
 </div>
+<main id="main">
+{filter_bar(entries)}
+<p class="meta">Licenses below reflect catalog records; confirm the source before reuse. Inclusion does not establish clinical or educational validation.</p>
+<p id="results" class="results" role="status" aria-live="polite"></p>
+<div id="empty" class="empty" hidden><h2>No matching entries</h2><p>Try a broader term or clear a filter.</p><button type="button" id="clear-empty">Clear filters</button></div>
 
 {chr(10).join(cats)}
+</main>
 
 <footer>
   <p>Training aids only; nothing here is a medical device or intended for clinical use. Contributions welcome: see the <a href="https://github.com/{REPO}/blob/main/CONTRIBUTING.md">contribution guide</a>. Unless marked otherwise, hosted models are CC BY-NC-SA 4.0.</p>
@@ -455,7 +524,7 @@ def build_model_page(e) -> str:
     )
     out += f"""
 <p class="crumb"><a href="../index.html">← All models</a> / {esc(cat_title(e["category"]))}</p>
-<article class="model">
+<article class="model" id="main">
 <h1>{esc(e["name"])}</h1>
 <p class="facts">{facts}</p>
 <div class="dl">
@@ -480,7 +549,11 @@ def main():
     SITE.mkdir(exist_ok=True)
     (SITE / "img").mkdir(exist_ok=True)
     (SITE / "m").mkdir(exist_ok=True)
-    (SITE / "style.css").write_text(STYLE)
+    assets = ROOT / "scripts" / "assets"
+    (SITE / "style.css").write_text(STYLE + (assets / "enhancements.css").read_text())
+    for filename in ("catalog.js", "theme.js"):
+        shutil.copyfile(assets / filename, SITE / filename)
+    shutil.copytree(ROOT / "downloads", SITE / "downloads", dirs_exist_ok=True)
     for e in entries:
         src = e.pop("_img_src", "")
         if src and e.get("img"):
@@ -493,8 +566,16 @@ def main():
             (SITE / "m" / f'{e["slug"]}.html').write_text(build_model_page(e))
             e.pop("_readme")
             n_pages += 1
-    (SITE / "index.html").write_text(build_index(entries))
+    resources = yaml.safe_load(RESOURCES.read_text())
+    (SITE / "index.html").write_text(build_index(entries, len(resources)))
     (SITE / "catalog.json").write_text(json.dumps(entries, indent=2))
+    (SITE / "resources.json").write_text(json.dumps(resources, indent=2, default=str))
+    (SITE / "resources.html").write_text(build_resources(resources))
+    guide = markdown.markdown((ROOT / "guides" / "build-guide.md").read_text(), extensions=["tables"])
+    (SITE / "build-guide.html").write_text(
+        head("Build guide | Resistance Medicine Printworks", "Plan, build, and evaluate a teaching station.", PAGES_URL + "build-guide.html")
+        + '<main class="guide" id="main">' + guide + '</main></div></body></html>'
+    )
     print(f"Built site: {len(entries)} entries, {n_pages} model pages -> {SITE}")
 
 

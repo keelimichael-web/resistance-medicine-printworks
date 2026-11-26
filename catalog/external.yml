@@ -27,7 +27,7 @@
   source: Thingiverse
   notes: Free neck-and-larynx combination trainer built to accompany the Vortex Approach CICO teaching material (vortexapproach.org). By drandybuck, CC BY-NC-ND 4.0. Start of the CICO lineage that ends in the NZ CPG v2.4 listed above; frankvdh's V2 remix (thing:2775062, CC BY-SA) adds support-free printing and a full airway lumen.
 
-- name: High-fidelity cric trainer (validated)
+- name: High-fidelity cric trainer (published evaluation)
   category: airway
   url: https://jdc.jefferson.edu/otofp/122/
   source: OTO Open (journal)
@@ -111,7 +111,7 @@
   category: hemorrhage-wound-care
   url: https://makerworld.com/en/models/2617430
   source: MakerWorld
-  notes: Paramedic-designed penetrating-injury arm with an embedded object, for teaching the don't-remove-stabilize response. The only open trainer found for impaled-object management. By DIMENSIONYX, MakerWorld Standard Digital File License (free to print; files not redistributable).
+  notes: Paramedic-designed penetrating-injury arm with an embedded object, for teaching the don't-remove-stabilize response. Designed for embedded-object simulation; check the listing for assembly details. By DIMENSIONYX, MakerWorld Standard Digital File License (free to print; files not redistributable).
   image: https://makerworld.bblmw.com/makerworld/model/US6e60910cbc0c7d/design/cc780fcb07ccec29.jpeg?x-oss-process=image/resize,w_1200/ignore-error,1
 
 - name: Surgical Knot Tying Trainer
@@ -204,7 +204,7 @@
   category: vascular-access
   url: https://makerworld.com/en/models/3481887
   source: MakerWorld
-  notes: Part-task venipuncture and blood-draw arm. Latex tubing veins sit under 1 mm tattoo-practice skin tensioned drum-tight by printed clamps and thumbwheels, so vein location, anchoring, insertion, and flashback all feel right. By 469 Franklin Workshop, CC0 public domain (mirrorable).
+  notes: Part-task venipuncture and blood-draw arm. Latex tubing veins sit under 1 mm tattoo-practice skin tensioned drum-tight by printed clamps and thumbwheels, for practice with vein location, anchoring, insertion, and simulated flashback; evaluate the assembled model before teaching. By 469 Franklin Workshop, CC0 public domain (mirrorable).
   image: https://makerworld.bblmw.com/makerworld/model/US29aca61c8e6b66/design/da2bf59785eb0bb4.jpg?x-oss-process=image/resize,w_1200/ignore-error,1
 
 - name: Pneumatic Thoracostomy Sim Trainer
@@ -230,7 +230,7 @@
   category: regional-anesthesia
   url: https://www.thingiverse.com/thing:6621136
   source: Thingiverse
-  notes: Right T5-T8 transverse processes with rib stubs, trimmed from the 3DMedLab paravertebral model so the rib-to-transverse-process transition is visible for ultrasound landmarking. ESP blocks cover rib fracture and thoracic wall pain with a single fascial plane injection, which makes this one of the highest-value austere analgesia skills to train. By fluxamnesia, CC BY-SA 4.0.
+  notes: Right T5-T8 transverse processes with rib stubs, trimmed from the 3DMedLab paravertebral model so the rib-to-transverse-process transition is visible for ultrasound landmarking. Designed for instructor-led ultrasound landmark practice; review the source instructions and learning objectives. By fluxamnesia, CC BY-SA 4.0.
 
 - name: Median Nerve Block Model
   category: regional-anesthesia
