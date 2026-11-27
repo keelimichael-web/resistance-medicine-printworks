@@ -172,11 +172,14 @@ def load_external():
             "category": row.get("category", "misc"),
             "kind": "external",
             "description": row.get("notes", ""),
+            "print_notes": row.get("print_notes", ""),
             "source": row.get("source", ""),
             "credit": row.get("credit", ""),
             "url": row["url"],
             "page": "",
             "img": row.get("image", ""),
+            "image_alt": row.get("image_alt", ""),
+            "image_credit": row.get("image_credit", ""),
             "license": license_label(row),
             "files": [],
         })
@@ -321,6 +324,7 @@ def head(title, desc, url, og_img="", css="style.css"):
 <nav class="site-nav" aria-label="Main navigation">
 <a href="{prefix}index.html">Printworks</a>
 <a href="{prefix}simulation-components.html">Simulation components</a>
+<a href="{prefix}bambu-printing.html">Bambu printing</a>
 <a href="{prefix}resources.html">Resources</a>
 <a href="{prefix}build-guide.html">Build guide</a>
 <button id="theme" type="button" aria-label="Switch color theme">Light / dark</button>
@@ -332,13 +336,16 @@ def card(e) -> str:
     badge = "Workshop basic" if e.get("tier") == "basic" else ("Hosted here" if e["kind"] == "repo" else esc(e.get("source") or "External"))
     main_link = e["page"] or e["url"]
     search_blob = esc(" ".join(
-        str(e.get(k, "")) for k in ("name", "intervention", "description", "category", "credit", "license", "source")
+        str(e.get(k, "")) for k in ("name", "intervention", "description", "print_notes", "category", "credit", "license", "source")
     ).lower())
     category = "workshop-basics" if e.get("tier") == "basic" else e["category"]
     lic = e.get("license") or "Check file license"
     parts = [f'<article class="card" data-search="{search_blob}" data-category="{esc(category)}" data-kind="{e["kind"]}" data-license="{license_group(lic)}">']
     if e.get("img"):
-        parts.append(f'<a href="{esc(main_link)}"><img class="thumb" src="{esc(e["img"])}" alt="{esc(e["name"])} preview" loading="lazy" referrerpolicy="no-referrer"></a>')
+        image_alt = e.get("image_alt") or e["name"] + " preview"
+        parts.append(f'<a href="{esc(main_link)}"><img class="thumb" src="{esc(e["img"])}" alt="{esc(image_alt)}" loading="lazy" referrerpolicy="no-referrer"></a>')
+        if e.get("image_credit"):
+            parts.append(f'<p class="meta image-credit">{esc(e["image_credit"])}</p>')
     parts.append(f'<div><span class="badge badge-{e["kind"]}">{badge}</span></div>')
     parts.append(f'<h3><a href="{esc(main_link)}">{esc(e["name"])}</a></h3>')
     if e.get("intervention"):
@@ -577,6 +584,7 @@ def main():
     for slug, title, description in [
         ("build-guide", "Build guide", "Plan, build, and evaluate a teaching station."),
         ("simulation-components", "Simulation components", "Find assessment props, instructor-controlled monitors, and supported simulation sensors."),
+        ("bambu-printing", "Bambu printing", "Prepare simulation components for Bambu Lab printers, with X1 Carbon setup checks and documented author settings."),
     ]:
         guide = markdown.markdown((ROOT / "guides" / f"{slug}.md").read_text(), extensions=["tables", "md_in_html"])
         extra_class = " simulation-guide" if slug == "simulation-components" else ""

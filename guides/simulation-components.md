@@ -6,6 +6,25 @@ Find existing probes, cuffs, leads, and screen housings. Pair them with software
 
 <p class="meta">Sources checked 26 November 2026. This is a source review: no parts printed, apps paired, or hardware tested. Download and license gaps are marked below.</p>
 
+<div class="source-gallery">
+<figure class="source-photo">
+<a href="https://3dgo.app/models/thingiverse/6656637"><img src="https://wsrv.3dprinterfiles.com/?default=https%3A%2F%2Fresize.thingiverse.com%2F%3Furl%3Dhttps%3A%2F%2Fcdn.thingiverse.com%2Fassets%2Ffb%2Fe5%2Ffd%2F54%2Fd3%2Fde9c1d1f-1282-4025-af74-7341a2103652.png%26w%3D1024%26h%3D1024%26fit%3Dcontain%26cbg%3Dwhite%26n%3D-1&amp;h=828&amp;n=40&amp;output=webp&amp;q=100&amp;url=https%3A%2F%2Fresize.thingiverse.com%2F%3Furl%3Dhttps%3A%2F%2Fcdn.thingiverse.com%2Fassets%2Ffb%2Fe5%2Ffd%2F54%2Fd3%2Fde9c1d1f-1282-4025-af74-7341a2103652.png%26w%3D1024%26h%3D1024%26fit%3Dcontain%26cbg%3Dwhite%26n%3D-1&amp;w=828" alt="Creator CAD render of the educational EMMA capnograph housing, with side latch and blank display recess" width="828" height="828" decoding="async" referrerpolicy="no-referrer"></a>
+<figcaption><strong>Capnograph replica design</strong>CAD preview by yura3d, via <a href="https://3dgo.app/models/thingiverse/6656637">3D GO's model gallery</a>. This is a render, not a photograph of a tested print. <a href="#emma">See source checks →</a></figcaption>
+</figure>
+<figure class="source-photo">
+<a href="https://www.airangelblade.org/"><img src="https://static.wixstatic.com/media/cb974d_44ec052cf72d4c25b2054727a07ee476~mv2_d_4719_3181_s_4_2.jpg" alt="Air Angel's purple printed blade with an inserted camera, cable, and connected phone" width="4719" height="3181" decoding="async" referrerpolicy="no-referrer"></a>
+<figcaption><strong>Air Angel camera blade</strong>Build photo from <a href="https://www.airangelblade.org/">AirAngelblade.org</a>. Camera and screen are separate parts. <a href="#airway">See assembly and files →</a></figcaption>
+</figure>
+<figure class="source-photo">
+<a href="https://www.simvs.com/products/ems-series"><img src="https://www.simvs.com/ems-series/ems-overview.png" alt="SimVS EMS product graphic showing instructor and monitor tablets, simulated monitor screens, and a blue equipment bag" width="1920" height="1080" decoding="async" referrerpolicy="no-referrer"></a>
+<figcaption><strong>A complete monitor station</strong>Product graphic from <a href="https://www.simvs.com/products/ems-series">SimVS</a>. Commercial system reference; not a printable kit. <a href="#sensors">See supported equipment →</a></figcaption>
+</figure>
+</div>
+
+<p class="meta">Images remain hosted by their source sites and may be unavailable offline. Their captions link to the source. Exact previews for the Printables props, cuff adaptation, NAR suite, and iPad housing were not verified; open those listings to inspect their galleries.</p>
+
+<p class="note"><strong>Printing with Bambu Lab?</strong> <a href="bambu-printing.html">Open the X1 Carbon preparation guide</a> for file formats, author settings, materials, AMS checks, plate fit, and a downloadable print checklist.</p>
+
 <div class="workflow">
 <div><strong>01 · Learner applies equipment</strong><p>A fabric cuff, printed probe, or dummy lead makes the assessment sequence tangible.</p></div>
 <div><strong>02 · Instructor confirms the action</strong><p>Observe setup and technique. With passive props, the instructor decides when readings become available.</p></div>
@@ -15,7 +34,7 @@ Find existing probes, cuffs, leads, and screen housings. Pair them with software
 This manual workflow is documented by [SimMon](https://simmon-app.com/) and has a [published disconnected-equipment precedent](https://www.mededportal.org/doi/10.15766/mep_2374-8265.10488). Automatic detection is a separate capability, covered under supported sensors below.
 
 <nav class="jump-links" aria-label="On this page">
-<a href="#props">Physical components</a><a href="#software">Monitor software</a><a href="#sensors">Supported sensors</a><a href="#airway">Airway video equipment</a><a href="#trial">Plan a first trial</a>
+<a href="#props">Physical components</a><a href="bambu-printing.html">Bambu print notes</a><a href="#software">Monitor software</a><a href="#sensors">Supported sensors</a><a href="#airway">Airway video equipment</a><a href="#trial">Plan a first trial</a>
 </nav>
 
 <h2 id="props">Physical components to inspect</h2>
@@ -57,7 +76,7 @@ No suitable downloadable dummy gauge or cuff fitting was verified in this search
 <article class="card" markdown="1">
 <p class="kicker">EtCO₂ · capnograph replica lead</p>
 
-### Educational EMMA replica
+<h3 id="emma">Educational EMMA replica</h3>
 
 [Thingiverse 6656637](https://www.thingiverse.com/thing:6656637), by **yura3d**, is described in a discovery index as an educational capnograph replica.
 
@@ -114,6 +133,12 @@ Prices above are observed US listings checked 26 November 2026, not total kit co
 <article class="card" markdown="1">
 <p class="kicker">Supported detection and measurement</p>
 
+<div class="photo-pair">
+<a href="https://www.isimulate.com/simconnect-simgadgets"><img src="https://www.isimulate.com/hs-fs/hubfs/output.auto-May-13-2026-09-22-21-6453-AM.png?height=600&amp;name=output.auto-May-13-2026-09-22-21-6453-AM.png&amp;width=703" alt="iSimulate SimOxy probes with cables and orange Training Only tags" width="703" height="600" loading="lazy" referrerpolicy="no-referrer"></a>
+<a href="https://www.isimulate.com/simconnect-simgadgets"><img src="https://www.isimulate.com/hs-fs/hubfs/output.auto-May-13-2026-09-22-38-5351-AM.png?height=600&amp;name=output.auto-May-13-2026-09-22-38-5351-AM.png&amp;width=661" alt="iSimulate SimCap blue tubing and airway connectors" width="661" height="600" loading="lazy" referrerpolicy="no-referrer"></a>
+</div>
+<p class="meta image-credit">Source photos: <a href="https://www.isimulate.com/simconnect-simgadgets">iSimulate</a>. SimOxy (left), SimCap (right); commercial accessories, not printable replicas.</p>
+
 ### REALITi accessories
 
 [SimOxy, SimCap, and SimConnect](https://www.isimulate.com/simconnect-simgadgets) document specific interactions within **REALITi 360**.
@@ -150,6 +175,8 @@ The supplied network supports operation without internet. Included leads alone d
 <h2 id="airway">Airway video equipment</h2>
 
 **[Air Angel Blade](https://www.airangelblade.org/)** provides printable camera-blade designs and explicitly includes simulation use. It adds a live airway-camera view, separate from software-generated vital signs.
+
+For published filament, infill, wall-count, and camera-fit guidance, see the [Bambu preparation table](bambu-printing.html#settings). No tested X1C profile is supplied here.
 
 - **Files:** [standard adult variants](https://www.airangelblade.org/download) are listed free; XL and [pediatric variants](https://www.airangelblade.org/copy-of-pedi-download) are paid. Delivery uses Sellfy email. Exact archive contents and file formats were not inspected; no checkout was completed.
 - **Other parts:** the [assembly guide](https://www.airangelblade.org/putting-it-together) describes a compatible camera with Android USB-OTG and a viewer app, or a dedicated camera/screen. Match the camera to the selected blade. A generic phone or iPad connection is not established.

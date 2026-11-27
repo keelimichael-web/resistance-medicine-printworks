@@ -14,6 +14,8 @@ Open the original listing and build instructions. Check the file version, licens
 
 Start with the designer's print settings. Record printer, material, layer height, walls, infill, orientation, supports, print time, and failed parts. Compare material properties in the [Prusa material guide](https://help.prusa3d.com/filament-material-guide). Do not assume a change of filament or scale preserves the model's behavior.
 
+For Bambu Lab printers, use the [X1 Carbon preparation guide](bambu-printing.html) and [print checklist](downloads/bambu-print-checklist.md). It separates documented author settings from unresolved choices, with checks for Studio imports, plate fit, materials, and AMS compatibility.
+
 ## 4. Plan replacement parts
 
 List consumables separately from the printed structure: membranes, silicone or gel inserts, tubing, simulated fluid, fasteners, and cleaning supplies. Follow the selected build's instructions for mixing and curing. Check storage and replacement requirements before reusing soft components. Record cost per learner attempt as well as the initial build cost.

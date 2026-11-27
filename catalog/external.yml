@@ -344,6 +344,7 @@
   source: Printables
   credit: "@AleksandrsObo_452338"
   license: CC BY-SA 4.0 (indexed listing)
+  print_notes: "STL advertised. No verified material, layer height, walls, infill, supports, or Bambu profile. Check one connector against the actual dummy wire before a batch."
   notes: Inert healthcare-simulation clips and connector; the author describes gluing wires into the connector and provides no space for a metal electrode. The indexed primary listing advertises STL files and records this license. Downloads and print fit were not tested. Pair with instructor-controlled readings; no electronic monitor connection is documented. Reviewed 26 November 2026.
 
 - name: Air Angel Blade — simulation video-laryngoscopy resource
@@ -352,9 +353,14 @@
   source: Air Angel Blade
   credit: AirAngelblade.org
   license: CC BY-NC (version not stated)
+  image: https://static.wixstatic.com/media/cb974d_44ec052cf72d4c25b2054727a07ee476~mv2_d_4719_3181_s_4_2.jpg
+  image_alt: Air Angel printed blade with inserted camera, cable, and connected phone
+  image_credit: "Source build photo: AirAngelblade.org; not a workshop print."
+  print_notes: "Author FAQ: 60–80% infill, at least 5 walls; nylon or ABS preferred, PETG/PLA alternatives. Match the camera diameter. Layer height, orientation, supports, and tested Bambu profile not verified. https://www.airangelblade.org/how-to-print"
   notes: Printable video-laryngoscope blade project that explicitly includes simulation use. Standard adult designs are listed free; XL and pediatric variants are paid. Assembly uses a compatible camera with Android USB-OTG and a viewer app, or a dedicated camera/screen. It produces live camera imagery, not simulated vital signs. Primary download page states CC BY-NC plus personal/noncommercial terms; files are delivered through Sellfy email. Exact archive contents and file formats were not inspected. The site says the device is not approved or FDA-reviewed; listed here for training resource review, not patient care. Reviewed 26 November 2026.
 
 - name: Pulse-ox probe prop — listing 457396
+  print_notes: "No verified Bambu profile or numerical print settings. Check actual files, hinge, cable path, finger fit, and nonprinted parts before choosing a material or printing."
   category: assessment-monitoring
   url: https://www.printables.com/model/457396
   source: Printables · source lead
@@ -363,6 +369,7 @@
   notes: Simulation SpO2 probe identified through a discovery index. Direct files, license, finger fit, hinge, and cable attachment remain unverified. Compare with listing 532505 before choosing a version. Treat as a passive prop with instructor-supplied readings; no sensing or software integration established. Reviewed 26 November 2026.
 
 - name: Pulse-ox probe prop — listing 532505
+  print_notes: "No verified Bambu profile or numerical print settings. Compare the two source versions; inspect hinge and fit before a class set."
   category: assessment-monitoring
   url: https://www.printables.com/model/532505
   source: Printables · source lead
@@ -371,6 +378,7 @@
   notes: Second SpO2 simulation-prop listing by the same creator. Its difference from listing 457396 is not yet verified. Direct files, license, assembly, and fit still need inspection. No oxygen measurement or automatic display connection established. Reviewed 26 November 2026.
 
 - name: Digital thermometer prop
+  print_notes: "Material and numerical print settings not verified. Inspect the display insert or label, assembly, and reset method before preparing a Bambu Studio project."
   category: assessment-monitoring
   url: https://www.printables.com/model/706825
   source: Printables · source lead
@@ -379,6 +387,7 @@
   notes: Healthcare-simulation thermometer identified by title and model ID in a discovery index. Files, license, and how a reading is displayed remain unverified. Candidate for assessment handling with instructor-supplied temperature, not an established functioning thermometer. Reviewed 26 November 2026.
 
 - name: Glucometer prop
+  print_notes: "Material and numerical print settings not verified. Inspect the simulated test-strip slot, display, and fastening before preparing a Bambu Studio project."
   category: assessment-monitoring
   url: https://www.printables.com/model/929658
   source: Printables · source lead
@@ -387,6 +396,10 @@
   notes: Healthcare-simulation glucometer identified by title and model ID in a discovery index. Files, license, strip attachment, and display method remain unverified. Candidate for a simulated glucose-assessment sequence with an instructor-supplied finding; no sensing integration established. Reviewed 26 November 2026.
 
 - name: Educational EMMA capnograph replica
+  image: https://wsrv.3dprinterfiles.com/?default=https%3A%2F%2Fresize.thingiverse.com%2F%3Furl%3Dhttps%3A%2F%2Fcdn.thingiverse.com%2Fassets%2Ffb%2Fe5%2Ffd%2F54%2Fd3%2Fde9c1d1f-1282-4025-af74-7341a2103652.png%26w%3D1024%26h%3D1024%26fit%3Dcontain%26cbg%3Dwhite%26n%3D-1&h=828&n=40&output=webp&q=100&url=https%3A%2F%2Fresize.thingiverse.com%2F%3Furl%3Dhttps%3A%2F%2Fcdn.thingiverse.com%2Fassets%2Ffb%2Fe5%2Ffd%2F54%2Fd3%2Fde9c1d1f-1282-4025-af74-7341a2103652.png%26w%3D1024%26h%3D1024%26fit%3Dcontain%26cbg%3Dwhite%26n%3D-1&w=828
+  image_alt: Creator CAD render of the educational EMMA replica housing with latch and blank display recess
+  image_credit: "CAD preview: yura3d via 3D GO's source gallery; printed result unverified."
+  print_notes: "No verified Bambu profile or numerical settings. Confirm primary material assignments, latch clearances, dimensions, and assembly. Test a mating pair before the full model."
   category: assessment-monitoring
   url: https://www.thingiverse.com/thing:6656637
   source: Thingiverse · source lead
@@ -395,6 +408,7 @@
   notes: Educational EtCO2 capnograph replica found through a discovery index. Primary files, dimensions, assembly, and file license remain unverified; an aggregator's license label is not sufficient for reuse. No powered display, CO2 measurement, or software connection established. Reviewed 26 November 2026.
 
 - name: Monitor housing for iPad 7, 8 and 9
+  print_notes: "STL, 3MF, and STP advertised; no verified X1C profile. Check each part's plate fit at intended scale, tablet dimensions, retention, and assembly. Do not shrink a fitted housing to fit the bed."
   category: assessment-monitoring
   url: https://cults3d.com/es/modelo-3d/herramientas/replica-personalizada-laerdal-monitor-simulador-medico-para-ipad-7-8-y-9
   source: Cults · paid source lead

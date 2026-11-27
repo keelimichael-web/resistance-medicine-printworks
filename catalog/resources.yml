@@ -241,3 +241,47 @@
   access: Public assembly guide; printed files have separate download and noncommercial terms
   reviewed: 2026-11-26
   tags: [airway, video laryngoscope, camera, Android, USB, 3D printing, simulation]
+
+- id: air-angel-printing
+  name: Air Angel printing FAQ
+  publisher: Air Angel Blade
+  category: Making & evaluation
+  type: Designer print guidance
+  url: https://www.airangelblade.org/how-to-print
+  description: Author guidance for material, wall count, infill, and camera diameter. No tested X1C profile established. Use the Printworks Bambu guide to track source settings and unresolved choices for a manikin-training build.
+  access: Public instructions; model download and license are separate
+  reviewed: 2026-11-26
+  tags: [Bambu, X1C, airway, filament, infill, walls, camera, printing]
+
+- id: bambu-x1c-specifications
+  name: Bambu Lab X1 Carbon specifications
+  publisher: Bambu Lab
+  category: Making & evaluation
+  type: Printer specifications
+  url: https://public-cdn.bambulab.com/store/bambulab-X1-carbon-tech-specs.pdf?v=20250614043050
+  description: Official X1C build-volume, nozzle, and filament specifications. Confirm the actual installed nozzle and plate and check each model in the matching Studio profile; nominal build volume alone does not establish fit.
+  access: Public manufacturer PDF
+  reviewed: 2026-11-26
+  tags: [Bambu, X1C, X1 Carbon, printer, build plate, nozzle, dimensions]
+
+- id: bambu-filament-guide
+  name: Bambu Filament Guide
+  publisher: Bambu Lab
+  category: Making & evaluation
+  type: Material and feeder reference
+  url: https://cms.bblmw.com/Bambu_Filament_Guide_77b0b697ca.pdf
+  description: Product-specific drying, nozzle, plate, enclosure, and AMS requirements. Distinguishes TPU 95A HF from TPU for AMS. Use the exact filament product and current instructions when preparing a training part.
+  access: Public manufacturer PDF; current product instructions govern
+  reviewed: 2026-11-26
+  tags: [Bambu, X1C, AMS, PLA, PETG, ABS, nylon, TPU, filament, drying]
+
+- id: bambu-studio-releases
+  name: Bambu Studio official releases
+  publisher: Bambu Lab
+  category: Making & evaluation
+  type: Slicer download and release notes
+  url: https://github.com/bambulab/BambuStudio/releases
+  description: Official Studio downloads and release notes. Select the actual printer, nozzle, plate, and filament after importing a model; inspect the sliced preview before printing. A downloaded 3MF is not automatically a tested profile for your machine.
+  access: Public software downloads
+  reviewed: 2026-11-26
+  tags: [Bambu, X1C, Studio, slicer, STL, 3MF, STEP, print profile]

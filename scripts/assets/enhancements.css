@@ -63,12 +63,26 @@ header.site{padding-top:28px}
 .table-scroll{overflow-x:auto;margin:18px 0}
 .table-scroll table{min-width:680px}
 .simulation-guide summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--accent)}
+.source-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.source-photo{margin:0;min-width:0;background:var(--panel);border:1px solid var(--line)}
+.source-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.source-photo figcaption{padding:14px;font-size:.84rem;color:var(--muted);line-height:1.5}
+.source-photo figcaption strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:5px}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.photo-pair img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:3px}
+.image-credit{font-size:.78rem!important}
+.printer-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.printer-facts>div{background:var(--panel);border-top:3px solid var(--amber);padding:16px}
+.printer-facts strong{display:block;font-size:1.2rem}
+.printer-facts span{display:block;color:var(--muted);font-size:.86rem}
 @media(max-width:650px){
  .intro-links{grid-template-columns:1fr;gap:6px}.intro-links a{padding:12px 14px}.intro-links strong{display:inline;margin-right:5px}
  .site-nav{gap:6px 16px;font-size:.9rem}.site-nav button{margin-left:0}
  .toolbar{position:static}.toolbar .search-label{flex-basis:100%}.toolbar label{flex-basis:42%}
  .epigraph{font-size:.9rem}.guide h1{font-size:1.6rem}html{scroll-padding-top:20px}
  .workflow{grid-template-columns:1fr;gap:8px}.workflow>div{padding:14px}
+ .source-gallery,.printer-facts{grid-template-columns:1fr}
+ .source-photo img{max-height:260px}
 }
 @media print{
  :root{--bg:#fff;--panel:#fff;--panel2:#fff;--ink:#111;--muted:#333;--line:#aaa;--accent:#111;--amber:#222;--red:#333;--red-ink:#fff;--badge-ext:#333}
@@ -76,4 +90,5 @@ header.site{padding-top:28px}
  body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.grid{display:block}
  .card,.gap-card{break-inside:avoid;background:#fff;border:1px solid #aaa;margin-bottom:12px}
  .thumb{max-height:120px;object-fit:contain}a{color:#111}footer{margin-top:20px}
+ .source-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.source-photo{break-inside:avoid}.source-photo img{max-height:120px}
 }
