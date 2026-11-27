@@ -337,3 +337,67 @@
   url: https://www.thingiverse.com/search?q=medical+trainer
   source: Thingiverse
   notes: Broad search entry point for printable trainers. Check licenses before mirroring files here.
+
+- name: ECG electrode clip and connector props
+  category: assessment-monitoring
+  url: https://www.printables.com/model/457395-ecg-electrode-clip-prop-for-healthcare-simulation
+  source: Printables
+  credit: "@AleksandrsObo_452338"
+  license: CC BY-SA 4.0 (indexed listing)
+  notes: Inert healthcare-simulation clips and connector; the author describes gluing wires into the connector and provides no space for a metal electrode. The indexed primary listing advertises STL files and records this license. Downloads and print fit were not tested. Pair with instructor-controlled readings; no electronic monitor connection is documented. Reviewed 26 November 2026.
+
+- name: Air Angel Blade — simulation video-laryngoscopy resource
+  category: airway
+  url: https://www.airangelblade.org/download
+  source: Air Angel Blade
+  credit: AirAngelblade.org
+  license: CC BY-NC (version not stated)
+  notes: Printable video-laryngoscope blade project that explicitly includes simulation use. Standard adult designs are listed free; XL and pediatric variants are paid. Assembly uses a compatible camera with Android USB-OTG and a viewer app, or a dedicated camera/screen. It produces live camera imagery, not simulated vital signs. Primary download page states CC BY-NC plus personal/noncommercial terms; files are delivered through Sellfy email. Exact archive contents and file formats were not inspected. The site says the device is not approved or FDA-reviewed; listed here for training resource review, not patient care. Reviewed 26 November 2026.
+
+- name: Pulse-ox probe prop — listing 457396
+  category: assessment-monitoring
+  url: https://www.printables.com/model/457396
+  source: Printables · source lead
+  credit: "@AleksandrsObo_452338"
+  license: Check file license
+  notes: Simulation SpO2 probe identified through a discovery index. Direct files, license, finger fit, hinge, and cable attachment remain unverified. Compare with listing 532505 before choosing a version. Treat as a passive prop with instructor-supplied readings; no sensing or software integration established. Reviewed 26 November 2026.
+
+- name: Pulse-ox probe prop — listing 532505
+  category: assessment-monitoring
+  url: https://www.printables.com/model/532505
+  source: Printables · source lead
+  credit: "@AleksandrsObo_452338"
+  license: Check file license
+  notes: Second SpO2 simulation-prop listing by the same creator. Its difference from listing 457396 is not yet verified. Direct files, license, assembly, and fit still need inspection. No oxygen measurement or automatic display connection established. Reviewed 26 November 2026.
+
+- name: Digital thermometer prop
+  category: assessment-monitoring
+  url: https://www.printables.com/model/706825
+  source: Printables · source lead
+  credit: "@AleksandrsObo_452338"
+  license: Check file license
+  notes: Healthcare-simulation thermometer identified by title and model ID in a discovery index. Files, license, and how a reading is displayed remain unverified. Candidate for assessment handling with instructor-supplied temperature, not an established functioning thermometer. Reviewed 26 November 2026.
+
+- name: Glucometer prop
+  category: assessment-monitoring
+  url: https://www.printables.com/model/929658
+  source: Printables · source lead
+  credit: "@AleksandrsObo_452338"
+  license: Check file license
+  notes: Healthcare-simulation glucometer identified by title and model ID in a discovery index. Files, license, strip attachment, and display method remain unverified. Candidate for a simulated glucose-assessment sequence with an instructor-supplied finding; no sensing integration established. Reviewed 26 November 2026.
+
+- name: Educational EMMA capnograph replica
+  category: assessment-monitoring
+  url: https://www.thingiverse.com/thing:6656637
+  source: Thingiverse · source lead
+  credit: yura3d
+  license: Check file license
+  notes: Educational EtCO2 capnograph replica found through a discovery index. Primary files, dimensions, assembly, and file license remain unverified; an aggregator's license label is not sufficient for reuse. No powered display, CO2 measurement, or software connection established. Reviewed 26 November 2026.
+
+- name: Monitor housing for iPad 7, 8 and 9
+  category: assessment-monitoring
+  url: https://cults3d.com/es/modelo-3d/herramientas/replica-personalizada-laerdal-monitor-simulador-medico-para-ipad-7-8-y-9
+  source: Cults · paid source lead
+  credit: DAP3DEcuador
+  license: Check file license
+  notes: Paid monitor-replica housing listing for iPad generations 7, 8 and 9. The indexed primary listing advertises 15 files across STL, 3MF and STP. Exact tablet fit, complete assembly, and license remain unverified. Housing only; monitor software and manufacturer endorsement are not established. Reviewed 26 November 2026.

@@ -28,6 +28,7 @@ PAGES_URL = f"https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/"
 MODEL_EXTS = {".stl", ".3mf", ".step", ".stp", ".obj", ".scad", ".f3d", ".gcode", ".zip", ".pdf"}
 
 CATEGORY_TITLES = {
+    "assessment-monitoring": "Assessment & monitoring props",
     "airway": "Airway",
     "vascular-access": "Vascular access",
     "thoracic": "Thoracic",
@@ -40,7 +41,7 @@ CATEGORY_TITLES = {
 CATEGORY_ORDER = [
     "airway", "vascular-access", "thoracic",
     "hemorrhage-wound-care", "ultrasound-phantoms", "regional-anesthesia",
-    "head-spine", "misc",
+    "head-spine", "assessment-monitoring", "misc",
 ]
 
 
@@ -319,6 +320,7 @@ def head(title, desc, url, og_img="", css="style.css"):
     return markup + f'''<a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation">
 <a href="{prefix}index.html">Printworks</a>
+<a href="{prefix}simulation-components.html">Simulation components</a>
 <a href="{prefix}resources.html">Resources</a>
 <a href="{prefix}build-guide.html">Build guide</a>
 <button id="theme" type="button" aria-label="Switch color theme">Light / dark</button>
@@ -391,11 +393,11 @@ def build_resources(resources):
             <p class="meta">{esc(r['access'])}<br>Link reviewed {esc(str(r['reviewed']))}</p>
             <p class="card-action"><a href="{esc(r['url'])}">Open publisher source ↗</a></p></article>''')
         groups.append(f'<section class="cat"><h2>{esc(category)}</h2><div class="grid">' + ''.join(cards) + '</div></section>')
-    return (head('Resources | Resistance Medicine Printworks', 'Guidelines, forms, teaching materials, and fabrication references from their publishers.', PAGES_URL + 'resources.html')
+    return (head('Resources | Resistance Medicine Printworks', 'Guidelines, teaching materials, simulation systems, and fabrication references from their publishers.', PAGES_URL + 'resources.html')
         + f'''<header class="site"><p class="kicker">Resistance Medicine / Reference shelf</p><h1>Resources for your next class</h1>
-        <p class="sub">{len(resources)} publisher sources for teaching, clinical reference, humanitarian practice, and making trainers.</p>
+        <p class="sub">{len(resources)} publisher sources for teaching, clinical reference, humanitarian practice, simulation equipment, and making trainers.</p>
         <p class="counts">Links reviewed 26 November 2026. Open the source to check its current edition and terms.</p></header>
-        <main id="main">{filter_bar(resources, resources=True)}
+        <main id="main"><p class="note">Adding monitors to a scenario? <a href="simulation-components.html">Compare physical props, monitor software, and supported sensors.</a></p>{filter_bar(resources, resources=True)}
         <p id="results" class="results" role="status" aria-live="polite"></p>
         <div id="empty" class="empty" hidden><h2>No matching resources</h2><button id="clear-empty" type="button">Clear filters</button></div>'''
         + ''.join(groups)
@@ -473,6 +475,7 @@ def build_index(entries, resource_count) -> str:
 </header>
 
 <div class="intro-links">
+  <a href="simulation-components.html"><strong>Build a simulation kit</strong> Find props & monitor software →</a>
   <a href="build-guide.html"><strong>First build?</strong> Follow the station guide →</a>
   <a href="resources.html"><strong>Planning a class?</strong> Find curricula & forms →</a>
   <a href="https://github.com/{REPO}/blob/main/CONTRIBUTING.md"><strong>Share a design</strong> Add a source or build report →</a>
@@ -571,11 +574,16 @@ def main():
     (SITE / "catalog.json").write_text(json.dumps(entries, indent=2))
     (SITE / "resources.json").write_text(json.dumps(resources, indent=2, default=str))
     (SITE / "resources.html").write_text(build_resources(resources))
-    guide = markdown.markdown((ROOT / "guides" / "build-guide.md").read_text(), extensions=["tables"])
-    (SITE / "build-guide.html").write_text(
-        head("Build guide | Resistance Medicine Printworks", "Plan, build, and evaluate a teaching station.", PAGES_URL + "build-guide.html")
-        + '<main class="guide" id="main">' + guide + '</main></div></body></html>'
-    )
+    for slug, title, description in [
+        ("build-guide", "Build guide", "Plan, build, and evaluate a teaching station."),
+        ("simulation-components", "Simulation components", "Find assessment props, instructor-controlled monitors, and supported simulation sensors."),
+    ]:
+        guide = markdown.markdown((ROOT / "guides" / f"{slug}.md").read_text(), extensions=["tables", "md_in_html"])
+        extra_class = " simulation-guide" if slug == "simulation-components" else ""
+        (SITE / f"{slug}.html").write_text(
+            head(f"{title} | Resistance Medicine Printworks", description, PAGES_URL + f"{slug}.html")
+            + f'<main class="guide{extra_class}" id="main">' + guide + '</main></div></body></html>'
+        )
     print(f"Built site: {len(entries)} entries, {n_pages} model pages -> {SITE}")
 
 

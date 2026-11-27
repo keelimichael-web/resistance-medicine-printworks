@@ -153,3 +153,91 @@
   access: Public license explanations and legal-code links
   reviewed: 2026-11-26
   tags: [license, attribution, sharing, remix, CC0]
+
+- id: gasnotes-monitor
+  name: Gas Notes Simulation Monitor
+  publisher: Gas Notes
+  category: Simulation software & equipment
+  type: Browser monitor & open source
+  url: https://sim.gasnotes.net/
+  description: Instructor-controlled browser monitor with ECG, SpO2, blood pressure, respiration, and EtCO2. The hosted service needs internet. MIT-licensed source and self-hosting instructions are available; no ready-made cuff or probe interface was verified.
+  access: Free hosted service; self-hosting requires setup
+  reviewed: 2026-11-26
+  tags: [monitor, simulator, ECG, pulse ox, blood pressure, capnography, EtCO2, software]
+
+- id: simmon
+  name: SimMon patient monitor simulator
+  publisher: SimMon
+  category: Simulation software & equipment
+  type: Instructor-controlled mobile monitor
+  url: https://simmon-app.com/
+  description: Two-device workflow for revealing and changing simulated readings as learners attach equipment. Bluetooth or peer Wi-Fi pairing is documented for iOS-to-iOS or Android-to-Android. A printed probe is a passive prop; the instructor observes placement.
+  access: Paid app; device and store requirements apply
+  reviewed: 2026-11-26
+  tags: [monitor, simulator, iPad, Android, offline, ECG, SpO2, EtCO2, blood pressure]
+
+- id: simpl-monitor
+  name: Simpl Patient Monitor
+  publisher: Simpl
+  category: Simulation software & equipment
+  type: Instructor-controlled mobile monitor
+  url: https://www.simplmonitor.com/
+  description: Controller and monitor displays for iOS and Android. Free tier has limits; Premium is a one-time controller purchase. Premium offline use is advertised, while the store description still says internet is required. Verify the intended device pair and offline behavior before relying on it.
+  access: Limited free tier; paid Premium; no generic prop interface verified
+  reviewed: 2026-11-26
+  tags: [monitor, simulator, phone, iPad, Android, ECG, SpO2, EtCO2, software]
+
+- id: dart-sim
+  name: DART Sim Pro
+  publisher: DART Sim
+  category: Simulation software & equipment
+  type: Commercial monitor & defibrillator simulator
+  url: https://ecg-simulator.com/dart-sim-pro/
+  description: Instructor-controlled monitor and defibrillator scenarios with a separate Pro Remote. The vendor explicitly says its simulation-bag cables provide no live feedback. Confirm the exact Pro device pair, remote requirements, and network behavior; Basic-version instructions may differ.
+  access: Paid license; optional hardware and feedback products are separate
+  reviewed: 2026-11-26
+  tags: [monitor, simulator, defibrillator, ECG, SpO2, EtCO2, props, remote]
+
+- id: trumonitor
+  name: TruMonitor / TruVent
+  publisher: TruCorp
+  category: Simulation software & equipment
+  type: Commercial tablet simulation
+  url: https://trucorp.com/product/trumonitor-app/
+  description: Instructor-controlled tablet scenarios for monitor findings, capnography, glucose, and defibrillator functions. Local device connections are documented. Supported Laerdal CPR feedback does not establish compatibility with arbitrary printed probes or cuffs.
+  access: Commercial subscription; trial available; confirm device pairing and package
+  reviewed: 2026-11-26
+  tags: [monitor, simulator, tablet, ECG, glucose, capnography, CPR, software]
+
+- id: isimulate-sensors
+  name: REALITi SimConnect, SimOxy and SimCap
+  publisher: iSimulate
+  category: Simulation software & equipment
+  type: Supported simulation sensors
+  url: https://www.isimulate.com/simconnect-simgadgets
+  description: Proprietary accessories for REALITi 360. Pulse-ox placement detection enables preset readings; ventilation sensors measure flow or volume and trigger simulated EtCO2. This is not real CO2 measurement, and a printed replica is not a documented sensor replacement.
+  access: Commercial REALITi system and supported accessories required
+  reviewed: 2026-11-26
+  tags: [monitor, sensor, SpO2, EtCO2, capnography, ventilation, attachment, iPad]
+
+- id: nar-patient-monitor-simulators
+  name: NAR patient monitoring simulator suite
+  publisher: North American Rescue
+  category: Simulation software & equipment
+  type: Separate simulated assessment devices
+  url: https://www.narescue.com/simulator-pms-w-o-tablet.html
+  description: Separate pulse-ox, capnograph, and wrist-style NIBP simulators under proprietary radio control. The linked suite excludes the required NAR-S control tablet. No generic iPad control or automatic grading of placement was established.
+  access: Commercial devices; required controller priced separately
+  reviewed: 2026-11-26
+  tags: [pulse ox, blood pressure, capnography, EtCO2, NIBP, simulation, hardware]
+
+- id: air-angel-assembly
+  name: Air Angel Blade assembly options
+  publisher: Air Angel Blade
+  category: Making & evaluation
+  type: Video-laryngoscopy build resource
+  url: https://www.airangelblade.org/putting-it-together
+  description: Camera and screen options for the printable Air Angel blade project, which explicitly includes simulation use. Uses a compatible camera with Android USB-OTG and a viewer app, or a dedicated screen/camera. Live imagery is separate from simulated vital signs. Listed for training review; the site states the device is not approved or FDA-reviewed.
+  access: Public assembly guide; printed files have separate download and noncommercial terms
+  reviewed: 2026-11-26
+  tags: [airway, video laryngoscope, camera, Android, USB, 3D printing, simulation]

@@ -17,7 +17,7 @@ models/
       info.yml
 ```
 
-Current categories: `airway`, `vascular-access`, `thoracic`, `hemorrhage-wound-care`, `ultrasound-phantoms`, `regional-anesthesia`, `head-spine`, `misc`. New category folders are picked up automatically; name them lowercase with hyphens.
+Current categories: `assessment-monitoring`, `airway`, `vascular-access`, `thoracic`, `hemorrhage-wound-care`, `ultrasound-phantoms`, `regional-anesthesia`, `head-spine`, `misc`. New category folders are picked up automatically; name them lowercase with hyphens.
 
 ## info.yml
 
@@ -70,6 +70,8 @@ Keep early workshop prototypes under `tier: basic`. Label mirrors as mirrors and
 ## Reference resources
 
 Add guidelines, curricula, forms, and fabrication references to `catalog/resources.yml`. Use a publisher URL and include `id`, `name`, `publisher`, `category`, `type`, `url`, `description`, `access`, `reviewed` (YYYY-MM-DD), and `tags`. The review date records a link/content check, not clinical endorsement. Do not upload working-group drafts, patient information, or restricted documents to this public repository.
+
+For simulation components, distinguish passive props, attachment detection, and measured signals. State the required software and vendor hardware. A source listing is not a tested print or a verified download; record unresolved file and license checks in the listing. Keep software and commercial systems in the reference library, with comparisons in `guides/simulation-components.md`.
 
 ## Build locally
 

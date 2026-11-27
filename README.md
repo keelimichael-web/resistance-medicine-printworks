@@ -8,6 +8,8 @@ A living repository of 3D-printable training aids for medical interventions, mai
 
 **Build a teaching station:** https://keelimichael-web.github.io/resistance-medicine-printworks/build-guide.html
 
+**Simulation components:** https://keelimichael-web.github.io/resistance-medicine-printworks/simulation-components.html
+
 Search by task, filter by topic, source location, or recorded license, and use the build log and station checklist to document a pilot. The resource library links to publisher guidelines, curricula, forms, and fabrication references. These links are separate from the model catalog and do not imply permission to redistribute the source material.
 
 The catalog page rebuilds automatically every time a model is added to this repository. Add files, and the site updates itself.
@@ -17,6 +19,7 @@ The catalog page rebuilds automatically every time a model is added to this repo
 Printable models and build guides that help medics train real interventions:
 
 - Airway: cricothyrotomy trainers, laryngoscopy aids
+- Assessment and monitoring: passive probes, ECG connectors, device housings, and screen mounts
 - Vascular access: IO trainers, IV arms
 - Thoracic: rib sections for needle decompression and chest tube practice
 - Ultrasound phantoms: nerve block and vascular access phantoms (prints plus gelatin recipes)

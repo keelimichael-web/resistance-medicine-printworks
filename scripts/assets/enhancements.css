@@ -14,7 +14,7 @@ a{color:var(--accent)}
 .site-nav a[aria-current="page"]{color:var(--amber);text-decoration:underline;text-underline-offset:7px}
 .site-nav button{margin-left:auto;font-size:.85rem}
 header.site{padding-top:28px}
-.intro-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.intro-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
 .intro-links a{background:var(--panel);padding:16px;text-decoration:none;border:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .intro-links strong{display:block;color:var(--ink);margin-bottom:3px;font-size:1rem}
 .intro-links a:hover{border-color:var(--amber)}
@@ -46,11 +46,29 @@ header.site{padding-top:28px}
 .guide table{border-collapse:collapse;width:100%;font-size:.9rem}
 .guide th,.guide td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .guide a{overflow-wrap:anywhere}
+.simulation-guide{max-width:none}
+.simulation-guide>p{max-width:78ch}
+.simulation-guide h1{max-width:24ch;font-size:2.5rem;margin-bottom:18px}
+.simulation-guide h2{margin-top:42px}
+.simulation-guide h3{line-height:1.35}
+.simulation-guide .grid h3{margin-top:4px}
+.simulation-guide .grid p{margin:6px 0}
+.simulation-guide .grid .card{padding:20px}
+.workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.workflow>div{padding:18px;background:var(--panel);border-top:3px solid var(--amber)}
+.workflow strong{display:block;margin-bottom:8px}
+.workflow p{margin:0;color:var(--muted);font-size:.95rem}
+.jump-links{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.jump-links a{padding:10px 14px;border:1px solid var(--line);text-decoration:none}
+.table-scroll{overflow-x:auto;margin:18px 0}
+.table-scroll table{min-width:680px}
+.simulation-guide summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--accent)}
 @media(max-width:650px){
  .intro-links{grid-template-columns:1fr;gap:6px}.intro-links a{padding:12px 14px}.intro-links strong{display:inline;margin-right:5px}
  .site-nav{gap:6px 16px;font-size:.9rem}.site-nav button{margin-left:0}
  .toolbar{position:static}.toolbar .search-label{flex-basis:100%}.toolbar label{flex-basis:42%}
  .epigraph{font-size:.9rem}.guide h1{font-size:1.6rem}html{scroll-padding-top:20px}
+ .workflow{grid-template-columns:1fr;gap:8px}.workflow>div{padding:14px}
 }
 @media print{
  :root{--bg:#fff;--panel:#fff;--panel2:#fff;--ink:#111;--muted:#333;--line:#aaa;--accent:#111;--amber:#222;--red:#333;--red-ink:#fff;--badge-ext:#333}
